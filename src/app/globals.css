@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Neutral dark surfaces with a blue accent. */
+:root {
+  --background: #0b0f17;
+  --foreground: #f4f4f5;
+  --brand: #2563eb;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.timer-critical {
+  animation: pulse-red 1s ease-in-out infinite;
+}
