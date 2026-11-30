@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getExamSet } from "@/data/exams";
-import { resultStore } from "@/lib/storage";
+import { getExamSet, getNextExamSet, setLabel } from "@/data/exams";
+import { resultStore, attemptStore } from "@/lib/storage";
 import { computeAnalytics, formatDuration, formatClock, ResultAnalytics } from "@/lib/examEngine";
 import { ExamResult, ExamSet } from "@/types/exam";
 import StatCard from "@/components/result/StatCard";
@@ -36,13 +36,15 @@ export default function ResultPage() {
     /* eslint-disable react-hooks/set-state-in-effect */
     setResult(r);
     setExamSet(es);
-    setAnalytics(computeAnalytics(es, r));
+    const a = computeAnalytics(es, r);
+    setAnalytics(a);
     /* eslint-enable react-hooks/set-state-in-effect */
+    attemptStore.record(es.id, a.score, a.maxScore, r.submittedAt);
   }, [router]);
 
-  function startNew() {
+  function goHome(nextSetId?: string) {
     resultStore.clear();
-    router.push("/");
+    router.push(nextSetId ? `/?set=${encodeURIComponent(nextSetId)}` : "/");
   }
 
   if (!examSet || !analytics || !result) {
@@ -52,6 +54,8 @@ export default function ResultPage() {
       </main>
     );
   }
+
+  const nextSet = getNextExamSet(examSet.id);
 
   return (
     <main className="flex-1 px-4 sm:px-6 py-8">
@@ -68,13 +72,28 @@ export default function ResultPage() {
                 : "Submitted successfully."}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={startNew}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
-          >
-            Take Another Test
-          </button>
+          <div className="flex flex-wrap gap-2">
+            {nextSet && (
+              <button
+                type="button"
+                onClick={() => goHome(nextSet.id)}
+                className="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
+              >
+                Next: {setLabel(nextSet)}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => goHome()}
+              className={`font-semibold px-5 py-2.5 rounded-lg cursor-pointer ${
+                nextSet
+                  ? "border border-zinc-700 text-zinc-200 hover:border-zinc-500"
+                  : "bg-blue-600 hover:bg-blue-500 text-white"
+              }`}
+            >
+              All Practice Sets
+            </button>
+          </div>
         </div>
 
         {/* Qualifying status */}

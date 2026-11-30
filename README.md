@@ -6,10 +6,10 @@ Everything runs in the candidate's browser. Answers are evaluated on submit and 
 
 ## Features
 
-- Home screen with name field, duration picker (defaults to the real 45 minutes), marking-scheme summary and a daily tip
+- Home screen with name field, a **practice-set picker (Sets 1–6)** that marks sets already attempted on this device with the best score, duration picker (defaults to the real 45 minutes), marking-scheme summary and a daily tip
 - Exam interface: question palette, section tabs (Reasoning / Numerical), shared "Directions" panel for puzzle and DI sets, data tables, mark-for-review, clear response, previous / save & next, and a live countdown that auto-submits at zero
 - Submit confirmation that warns about unanswered and marked questions
-- Instant result page: total questions, attempted, correct, incorrect, unattempted, total marks (with −0.25 negative marking), percentage, pass/fail against an indicative qualifying score, section-wise breakdown, time analysis, and a full answer review with explanations
+- Instant result page with a **Next: Set N** button to move straight to the following set: total questions, attempted, correct, incorrect, unattempted, total marks (with −0.25 negative marking), percentage, pass/fail against an indicative qualifying score, section-wise breakdown, time analysis, and a full answer review with explanations
 
 ## Getting started
 
@@ -28,21 +28,22 @@ Open [http://localhost:3000](http://localhost:3000).
 | `src/app/exam/page.tsx` | Exam interface |
 | `src/app/result/page.tsx` | Candidate's own result (read from `sessionStorage`) |
 | `src/lib/examEngine.ts` | Session creation, question status and score calculation |
-| `src/data/exams/` | Question banks (`rrbClerkPrelimsSet1.ts` is generated, see below) |
+| `src/data/exams/` | Question banks for Sets 1–6 (all generated, see below) |
 | `tools/paper/` | Single source for the question paper; generates the website bank and the PDF |
-| `question-paper/RRB_Clerk_Sample_Paper.pdf` | Sample paper with every answer and explanation below its question |
+| `question-paper/RRB_Clerk_Sample_Paper.pdf` | Set 1 paper with every answer and explanation below its question |
+| `question-paper/RRB_Clerk_Practice_Set_{2..6}.pdf` | Sets 2–6 in the same format |
 | `research/RRB_Clerk_Exam_Research.md` | Exam research behind the paper's pattern and topic weightage |
 
 ## Question paper (website + PDF from one source)
 
-`tools/paper/questions.py` defines all 80 questions once. On every build it:
+`tools/paper/questions.py` defines Set 1's 80 questions by hand. `tools/paper/generator.py` builds Sets 2–6 from a fixed seed and a per-set puzzle plan (`PLANS`), using `tools/paper/puzzles.py` to pick clues at random from a hidden arrangement until a backtracking search proves exactly one arrangement fits. Output is deterministic: the same seed always gives the same paper. On every build:
 
-- brute-forces each puzzle set and fails unless the clues allow **exactly one** arrangement,
+- every puzzle set is brute-forced and the build fails unless the clues allow **exactly one** arrangement,
 - model-checks every syllogism and inequality,
-- checks that the coding-decoding set has a unique mapping,
+- checks that every coding-decoding word asked about has one code in every consistent mapping,
 - computes every numeric answer and asserts it appears exactly once in its options.
 
-To regenerate both the website bank and the PDF after editing questions:
+To regenerate the website banks and PDFs (all sets, or e.g. `build.py 3 4`, or `--no-pdf`):
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install reportlab

@@ -107,6 +107,32 @@ Data is compiled from Guidely, Oliveboard (identical tables) and PracticeMock (t
 
 All questions are original, written to match these patterns, and not copied from any previous paper.
 
+## 7. Research refresh (30 Nov 2026) and Sets 2–6
+
+Students had finished Set 1, so the 2025 shift-wise analyses were checked again before writing five more sets:
+
+- **Reasoning puzzles in 2025 shifts:** day-based (Monday–Sunday, 7 persons) 5 Qs, square seating 5 Qs, floor- and box-based puzzles, plus seating/word series and Chinese coding (Adda247 13 Dec Shift 1, Oliveboard / PW 14 Dec Shift 1). Reasoning good attempts were about 32–38.
+- **Numerical Ability:** simplification ~15, arithmetic (application sums) ~10, table DI 5, missing-number series 5 (Oliveboard 14 Dec Shift 1). Time4Education rated the 6–7 Dec shifts easy, with 30+ good attempts in quant.
+
+How Sets 2–6 use this:
+
+| Set | Puzzles (5 + 5 + 5 + 3) | DI contexts |
+| --- | --- | --- |
+| 2 | Day-based + cities, square seating, box stack + colours, height comparison | Savings accounts by branch; loans sanctioned vs disbursed |
+| 3 | Floor + fruits, circular seating, month-based + colours, marks comparison | Two-wheeler sales; books published vs sold |
+| 4 | Box stack + colours, linear row + sports, day-based + cities, weight comparison | Coaching batches; crop-insurance applications |
+| 5 | Month-based + colours, square seating, floor + fruits, height comparison | Rice production; exports vs imports |
+| 6 | Linear row + sports, circular seating, box stack + colours, marks comparison | ATM transactions; cooperative income vs expenditure |
+
+Every set keeps the Set 1 section structure (inequality 4, syllogism 4, alphanumeric series 5, coding 3, direction 3, blood relation 2, number-based 1; simplification 8, approximation 7, series 3 wrong + 2 missing, DI 10, arithmetic 10). Arithmetic draws 10 of 15 question types per set (adding pipes & cisterns, probability, mensuration, ratio of incomes and simple interest to the Set 1 types), so consecutive sets don't repeat the same mix. Answer keys are balanced (20 each of A/B/C/D).
+
+Additional sources:
+- Oliveboard, *IBPS RRB Clerk Prelims Analysis 2025*: https://www.oliveboard.in/blog/ibps-rrb-clerk-prelims-analysis-2025/
+- Adda247, *IBPS RRB Clerk Prelims Exam Analysis 2025, Shift 2, 13 Dec*: https://www.adda247.com/exams/bank/ibps-rrb-clerk-prelims-exam-analysis-2025-shift-2-13th-december/
+- PracticeMock, *IBPS RRB Clerk Prelims Exam Analysis 2025*: https://www.practicemock.com/blog/ibps-rrb-clerk-prelims-exam-analysis-2025/
+- Time4Education, *Analysis of RRB Clerk Prelim, 7 Dec 2025 (Shift 1)*: https://www.time4education.com/local/articlecms/page.php?id=9018
+- Testbook, *IBPS RRB Clerk Exam Analysis 2025*: https://testbook.com/news/ibps-rrb-clerk-exam-analysis-2025/
+
 ## Sources
 
 - PW, *IBPS RRB Clerk Exam Analysis 2025: All Shifts*: https://www.pw.live/banking/exams/ibps-rrb-clerk-exam-analysis-2025-all-shifts-exam-reviews-and-questions
