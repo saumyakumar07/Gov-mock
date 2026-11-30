@@ -95,6 +95,9 @@ export default function HomePage() {
           <h1 className="text-3xl sm:text-4xl font-bold text-zinc-50 mb-4">
             RRB Clerk Prelims Mock Test
           </h1>
+          <p className="text-sm text-pink-300 mb-5">
+            Made for my love Drishya <span aria-hidden="true">♥</span>
+          </p>
           <blockquote className="text-zinc-300 italic text-base sm:text-lg border-l-4 border-blue-500 pl-4 text-left max-w-xl mx-auto">
             &ldquo;{quote}&rdquo;
           </blockquote>
